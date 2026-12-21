@@ -16,7 +16,7 @@
 <style>
 :root{--bg:#070512;--panel:#120c26;--line:#2c1f55;--text:#e9e4ff;--dim:#a99fd0;--cyan:#5ef2ff;--mag:#ff2fd0;--vio:#8a4bff;--gold:#ffd23f}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(60vw 50vw at 85% -10%,rgba(138,75,255,.45),transparent 60%),radial-gradient(50vw 45vw at -10% 35%,rgba(255,47,208,.28),transparent 60%),radial-gradient(60vw 50vw at 60% 110%,rgba(30,120,255,.30),transparent 60%),var(--bg)}
 #stars{position:fixed;inset:0;z-index:-1}
@@ -58,8 +58,8 @@ input[type=email]:focus{outline:2px solid var(--cyan)}
 .hu{border-top:1px solid var(--line);margin-top:20px;padding-top:34px;color:var(--dim)}
 .hu h2{color:var(--text);font-size:22px}
 footer{padding:30px 0 50px;color:var(--dim);font-size:14px;text-align:center}
-@media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:10px}.hero img{order:-1}.cards,.shots{grid-template-columns:1fr 1fr}nav a{margin-left:12px}}
-@media(max-width:560px){nav{display:none}.cards{grid-template-columns:1fr}.btn.ghost{margin:12px 0 0}}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);padding-top:10px}.hero img{order:-1}.cards,.shots{grid-template-columns:1fr 1fr}nav a{margin-left:12px}}
+@media(max-width:560px){nav{display:none}h1{font-size:min(38px,9.6vw)}.badge{font-size:11px;letter-spacing:.06em}.btn{padding:14px 18px;font-size:15px}.signup{padding:26px 16px}.cards{grid-template-columns:1fr}.btn.ghost{margin:12px 0 0}}
 </style>
 </head>
 <body>
