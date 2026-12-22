@@ -187,7 +187,8 @@ footer{padding:30px 0 50px;color:var(--dim);font-size:13.5px;border-top:1px soli
 </section>
 <footer>
   SpaceBattle · made with Godot · © 2026<br>
-  Trailer music uses drum samples from MuldjordKit by Lars Muldjord / DrumGizmo (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) and CP80 electric piano samples by Greg Sullivan (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>).
+  Trailer music uses drum samples from MuldjordKit by Lars Muldjord / DrumGizmo (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) and CP80 electric piano samples by Greg Sullivan (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>).<br>
+  We count visits without cookies, using Google Forms: time, referring site, phone or computer, and browser language. We don't record your name or IP address.
 </footer>
 </div>
 
@@ -199,10 +200,34 @@ f.addEventListener('submit',async e=>{
   const v=document.getElementById('email').value.trim(); if(!v) return;
   const b=f.querySelector('button'); b.disabled=true; m.style.color='var(--dim)'; m.textContent='Sending…';
   const d=new FormData(); d.append('entry.1931308549',v);
-  try{ await fetch(FORM,{method:'POST',mode:'no-cors',body:d}); m.style.color='var(--cyan)'; m.textContent="Thank you! We'll keep you posted."; f.reset(); }
+  try{ await fetch(FORM,{method:'POST',mode:'no-cors',body:d}); m.style.color='var(--cyan)'; m.textContent="Thank you! We'll keep you posted."; f.reset(); hit('feliratkozás'); }
   catch(_){ m.style.color='var(--gold)'; m.textContent='Something went wrong, please try again.'; }
   b.disabled=false;
 });
+// Visit counter: anonymous, no cookies, nothing stored in the browser.
+const HITS='https://docs.google.com/forms/d/e/1FAIpQLSdJGGEQsqxjOcgWPscIr3T9jVKD-_O3LYjaS67K4y6D5qCOpA/formResponse';
+function source(){
+  const from=new URLSearchParams(location.search).get('from'),ua=navigator.userAgent;
+  let host=from||''; if(!host){try{host=new URL(document.referrer).hostname}catch(_){}}
+  host=host.toLowerCase().replace(/[^a-z0-9._-]/g,'').slice(0,60);
+  if(/(^|\.)hive\.hu$/.test(host)) host='';
+  for(const [n,r] of [['tiktok',/tiktok/],['youtube',/youtu/],['facebook',/facebook|^fb/],['instagram',/instagram/],['reddit',/reddit/],['itch',/itch\.io/],['google',/(^|\.)google\./]]) if(r.test(host)) return n;
+  if(host) return host;
+  if(/musical_ly|bytedance|tiktok/i.test(ua)) return 'tiktok';
+  if(/instagram/i.test(ua)) return 'instagram';
+  if(/FBAN|FBAV/.test(ua)) return 'facebook';
+  return 'közvetlen';
+}
+function hit(what){
+  if(!/(^|\.)hive\.hu$/.test(location.hostname)||navigator.webdriver) return;
+  const d=new FormData();
+  d.append('entry.620973602',what); d.append('entry.833442014',source());
+  d.append('entry.556574795',/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?'telefon':'gép');
+  d.append('entry.655350480',(navigator.language||'').slice(0,2).toLowerCase());
+  fetch(HITS,{method:'POST',mode:'no-cors',credentials:'omit',keepalive:true,body:d}).catch(()=>{});
+}
+hit('megnyitás');
+document.querySelector('.frame video').addEventListener('play',()=>hit('előzetes'),{once:true});
 const c=document.getElementById('stars'),x=c.getContext('2d');let s=[];
 function size(){c.width=innerWidth;c.height=innerHeight;s=Array.from({length:Math.min(220,innerWidth/6)},()=>({x:Math.random()*c.width,y:Math.random()*c.height,z:Math.random()*.9+.1}))}
 size();addEventListener('resize',size);
