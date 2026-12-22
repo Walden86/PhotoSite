@@ -4,120 +4,159 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SpaceBattle – arcade twin-stick space shooter</title>
-<meta name="description" content="Fast twin-stick arcade space shooter. Drift, fire, collect, don't stop. Free demo, in development.">
-<meta property="og:title" content="SpaceBattle – free demo">
-<meta property="og:description" content="Fast twin-stick arcade space shooter. Free demo, in development.">
-<meta property="og:image" content="https://www.hive.hu/spacebattle/img/cover.png">
+<meta name="description" content="Fast twin-stick arcade space shooter with four ships, nine bosses, armed races and multiplayer. In development, free demo coming.">
+<meta property="og:title" content="SpaceBattle – arcade space shooter">
+<meta property="og:description" content="Four ships, nine bosses, armed races and multiplayer battles. In development, free demo coming.">
+<meta property="og:image" content="https://www.hive.hu/spacebattle/img/cover.jpg">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="img/cover.png">
+<link rel="icon" href="img/ship-wanderer.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;900&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;1,800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#070512;--panel:#120c26;--line:#2c1f55;--text:#e9e4ff;--dim:#a99fd0;--cyan:#5ef2ff;--mag:#ff2fd0;--vio:#8a4bff;--gold:#ffd23f}
+:root{--bg:#04071a;--panel:#050f2e;--line:#1b2c5e;--text:#eaf4ff;--dim:#9fb6dc;--cyan:#6fe3ff;--mag:#ff6fa8;--gold:#ffcf6b;--red:#ff5a4d;--green:#7dffb0;--blue:#5aa8ff;--orange:#ff8a3c}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;overflow-x:clip}
-body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(60vw 50vw at 85% -10%,rgba(138,75,255,.45),transparent 60%),radial-gradient(50vw 45vw at -10% 35%,rgba(255,47,208,.28),transparent 60%),radial-gradient(60vw 50vw at 60% 110%,rgba(30,120,255,.30),transparent 60%),var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 "Open Sans",system-ui,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(60vw 50vw at 90% 0,rgba(96,48,200,.38),transparent 60%),radial-gradient(55vw 45vw at -10% 55%,rgba(20,90,190,.34),transparent 60%),var(--bg)}
 #stars{position:fixed;inset:0;z-index:-1}
 a{color:var(--cyan)}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-header{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
-.logo{font:900 22px Orbitron,sans-serif;letter-spacing:.12em;color:#fff;text-decoration:none}
-.logo span{color:var(--cyan)}
-nav a{margin-left:18px;color:var(--dim);text-decoration:none;font-weight:600;font-size:15px}
-nav a:hover{color:#fff}
-.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;padding:40px 0 60px}
-h1{font:900 clamp(38px,6.2vw,68px)/1.02 Orbitron,sans-serif;margin:0 0 16px;letter-spacing:.02em;background:linear-gradient(180deg,#fff,var(--cyan) 60%,var(--vio));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(94,242,255,.35))}
-.tag{font-size:20px;color:var(--text);margin:0 0 22px}
-.badge{display:inline-block;font:600 13px Orbitron,sans-serif;letter-spacing:.12em;padding:6px 12px;border:1px solid var(--gold);color:var(--gold);border-radius:999px;margin-bottom:18px}
-.btn{display:inline-block;font:900 16px Orbitron,sans-serif;letter-spacing:.06em;padding:15px 24px;border-radius:10px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .15s,box-shadow .15s}
-.btn:hover{transform:translateY(-2px)}
-.btn.main{background:linear-gradient(90deg,var(--mag),var(--vio));color:#fff;box-shadow:0 0 30px rgba(255,47,208,.45)}
-.btn.ghost{border-color:var(--cyan);color:var(--cyan);margin-left:12px}
-.hero img{width:100%;border-radius:14px;border:1px solid var(--line);box-shadow:0 0 60px rgba(138,75,255,.45)}
-section{padding:46px 0}
-h2{font:900 30px Orbitron,sans-serif;margin:0 0 18px;color:#fff}
-h2::after{content:"";display:block;width:70px;height:4px;margin-top:10px;border-radius:2px;background:linear-gradient(90deg,var(--mag),var(--cyan))}
-video{width:100%;border-radius:14px;border:1px solid var(--line);background:#000;box-shadow:0 0 50px rgba(94,242,255,.2)}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.card{background:linear-gradient(180deg,rgba(138,75,255,.14),rgba(18,12,38,.7));border:1px solid var(--line);border-radius:14px;padding:20px}
-.card h3{font:600 17px Orbitron,sans-serif;margin:0 0 8px;color:var(--cyan)}
-.card p{margin:0;color:var(--dim);font-size:15.5px}
-.card.soon h3{color:var(--gold)}
-.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.shots img{width:100%;display:block;border-radius:10px;border:1px solid var(--line);transition:transform .2s,border-color .2s}
-.shots img:hover{transform:scale(1.03);border-color:var(--cyan)}
-.story{max-width:760px;color:var(--text)}
-.signup{background:linear-gradient(120deg,rgba(255,47,208,.16),rgba(94,242,255,.12));border:1px solid var(--line);border-radius:18px;padding:34px;text-align:center}
-.signup form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
-input[type=email]{flex:1 1 280px;max-width:380px;padding:14px 16px;border-radius:10px;border:1px solid var(--vio);background:#0b0719;color:#fff;font-size:16px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header{position:absolute;left:0;right:0;top:0;z-index:2}
+header .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:18px}
+.logo,h1,h2,h3,.btn,.badge{font-family:"Open Sans",sans-serif;font-weight:800;font-style:italic;text-transform:uppercase}
+.logo{font-size:22px;letter-spacing:.1em;color:#fff;text-decoration:none}
+nav a{margin-left:22px;color:var(--text);text-decoration:none;font-weight:600;font-size:15px;text-shadow:0 1px 6px #000}
+nav a:hover{color:var(--cyan)}
+.hero{position:relative;min-height:min(92vh,820px);display:flex;align-items:flex-end;overflow:hidden;background:#04071a url(img/poster.jpg) center/cover}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,7,26,.9),rgba(4,7,26,.35) 55%,rgba(4,7,26,.05)),linear-gradient(0deg,var(--bg),transparent 40%)}
+.hero .wrap{position:relative;z-index:1;width:100%;padding-top:110px;padding-bottom:64px}
+.badge{display:inline-block;font-size:13px;letter-spacing:.1em;color:var(--gold);margin-bottom:10px}
+h1{font-size:clamp(40px,8vw,96px);line-height:1;margin:0 0 14px;letter-spacing:.03em;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+.tag{font-size:20px;max-width:560px;margin:0 0 28px;text-shadow:0 1px 8px #000}
+.btns{display:flex;flex-wrap:wrap;gap:16px;padding-left:6px}
+.btn{position:relative;display:inline-block;isolation:isolate;padding:15px 30px 15px 34px;font-size:17px;letter-spacing:.05em;color:#fff;text-decoration:none;border:0;background:none;cursor:pointer}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;transform:skewX(-9deg);border-radius:4px;background:rgba(5,15,46,.88);border-left:7px solid var(--cyan);transition:background .15s,border-width .15s}
+.btn:hover::before,.btn:focus-visible::before{background:#123a78;border-left-width:14px}
+.btn.main::before{background:linear-gradient(90deg,#c9471f,#a3501f);border-color:var(--gold)}
+.btn.main:hover::before,.btn.main:focus-visible::before{background:linear-gradient(90deg,#e2562a,#bd6227)}
+section{padding:56px 0}
+h2{font-size:clamp(28px,4vw,42px);line-height:1.1;letter-spacing:.04em;margin:0 0 8px;padding-left:20px;position:relative}
+h2::before{content:"";position:absolute;left:0;top:.08em;bottom:.08em;width:8px;transform:skewX(-9deg);background:var(--c,var(--cyan))}
+.lead{color:var(--dim);margin:0 0 26px;padding-left:20px;max-width:720px}
+.frame{border-left:7px solid var(--c,var(--cyan));background:#000}
+.frame video{width:100%;display:block}
+.grid{display:grid;gap:18px}
+.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+.tile{position:relative;overflow:hidden;background:var(--panel);clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px))}
+.tile img{width:100%;display:block;transition:transform .35s}
+.tile:hover img{transform:scale(1.05)}
+.tile .t{position:relative;padding:14px 18px 20px 26px;background:var(--panel);border-top:3px solid var(--c,var(--cyan))}
+.tile h3{margin:0 0 4px;font-size:20px;letter-spacing:.04em;line-height:1.2}
+.tile p{margin:0;color:var(--dim);font-size:15.5px}
+.tile b{color:var(--c,var(--cyan));font-weight:600}
+.big h3{font-size:clamp(22px,3vw,30px)}
+.g3.boss,.g2+.g3{margin-top:18px}
+ul.list{columns:2;column-gap:40px;list-style:none;margin:0;padding:0 0 0 20px}
+ul.list li{break-inside:avoid;margin:0 0 14px;color:var(--dim)}
+ul.list strong{display:block;color:var(--text)}
+.story{max-width:760px;padding-left:20px}
+.signup{background:rgba(5,15,46,.85);border-left:8px solid var(--gold);padding:36px 34px}
+.signup h2{padding-left:0}.signup h2::before{display:none}
+.signup p{margin:6px 0}
+.signup form{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px}
+input[type=email]{flex:1 1 280px;max-width:420px;padding:14px 16px;border-radius:4px;border:1px solid var(--blue);background:#030822;color:#fff;font:16px "Open Sans",sans-serif}
 input[type=email]:focus{outline:2px solid var(--cyan)}
 .msg{min-height:26px;margin-top:12px;font-weight:600}
 .small{font-size:13.5px;color:var(--dim)}
-.hu{border-top:1px solid var(--line);margin-top:20px;padding-top:34px;color:var(--dim)}
-.hu h2{color:var(--text);font-size:22px}
-footer{padding:30px 0 50px;color:var(--dim);font-size:14px;text-align:center}
-@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);padding-top:10px}.hero img{order:-1}.cards,.shots{grid-template-columns:1fr 1fr}nav a{margin-left:12px}}
-@media(max-width:560px){nav{display:none}h1{font-size:min(38px,9.6vw)}.badge{font-size:11px;letter-spacing:.06em}.btn{padding:14px 18px;font-size:15px}.signup{padding:26px 16px}.cards{grid-template-columns:1fr}.btn.ghost{margin:12px 0 0}}
+.hu p{max-width:760px;padding-left:20px;color:var(--dim)}
+.hu h2{font-size:26px}
+footer{padding:30px 0 50px;color:var(--dim);font-size:13.5px;border-top:1px solid var(--line)}
+@media(min-width:941px){.boss{grid-template-columns:repeat(12,1fr)}.boss .tile{grid-column:span 4}.boss .tile:nth-child(-n+4){grid-column:span 3}}
+@media(max-width:940px){.g4{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){nav{display:none}.g2,.g3{grid-template-columns:minmax(0,1fr)}.g4{gap:12px}.g4 .t{padding:10px 10px 18px 14px}.g4 h3{font-size:16px}.g4 p{font-size:13.5px}ul.list{columns:1}section{padding:40px 0}.hero{min-height:88vh}.hero .wrap{padding-bottom:36px}.tag{font-size:18px}.signup{padding:26px 20px}.btn{font-size:15px;padding:14px 22px 14px 26px}}
+@media(prefers-reduced-motion:reduce){.hero video{display:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <canvas id="stars"></canvas>
-<div class="wrap">
-<header>
-  <a class="logo" href="#top">SPACE<span>BATTLE</span></a>
-  <nav><a href="#trailer">Trailer</a><a href="#modes">Modes</a><a href="#signup">Get notified</a></nav>
-</header>
+<header><div class="wrap">
+  <a class="logo" href="#top">SpaceBattle</a>
+  <nav><a href="#trailer">Trailer</a><a href="#ships">Ships</a><a href="#bosses">Bosses</a><a href="#modes">Modes</a><a href="#signup">Get notified</a></nav>
+</div></header>
 
 <div class="hero" id="top">
-  <div>
-    <span class="badge">FREE DEMO SOON · IN DEVELOPMENT</span>
-    <h1>SPACEBATTLE</h1>
-    <p class="tag">A fast twin-stick arcade space shooter. Drift, fire, collect, and never stop.</p>
-    <!-- Ha az itch.io oldal nyilvános: href="https://metabolic1986.itch.io/spacebattle", felirat: Play the demo -->
-    <a class="btn main" href="#signup">Demo coming soon: notify me</a>
-    <a class="btn ghost" href="#trailer">Watch gameplay</a>
+  <video autoplay muted loop playsinline poster="img/poster.jpg" src="loop.mp4" aria-hidden="true"></video>
+  <div class="wrap">
+    <span class="badge">In development · free demo coming</span>
+    <h1>SpaceBattle</h1>
+    <p class="tag">A fast twin-stick arcade space shooter. Drift, fire, collect, and take down nine bosses that hit back hard.</p>
+    <div class="btns">
+      <a class="btn main" href="#trailer">Watch the trailer</a>
+      <!-- Ha az itch.io oldal nyilvános: href="https://metabolic1986.itch.io/spacebattle", felirat: Play the demo -->
+      <a class="btn" href="#signup">Tell me when the demo is out</a>
+    </div>
   </div>
-  <img src="img/cover.png" alt="A SpaceBattle boss in front of a ringed planet">
 </div>
 
+<div class="wrap">
 <section id="trailer">
-  <h2>Gameplay</h2>
-  <video controls preload="metadata" poster="img/poster.jpg" src="trailer.mp4"></video>
+  <h2>Trailer</h2>
+  <p class="lead">Under two minutes of gameplay. Turn the sound on.</p>
+  <div class="frame"><video controls preload="none" poster="img/poster.jpg" src="trailer.mp4"></video></div>
 </section>
 
-<section>
-  <h2>In the demo</h2>
-  <div class="cards">
-    <div class="card"><h3>Arcade, 10 waves</h3><p>Normal and Hard are open from the start. Beat Hard to unlock Brutal.</p></div>
-    <div class="card"><h3>Boss fights</h3><p>Mothership, Storm Crown, Mine King and more, each with its own tricks.</p></div>
-    <div class="card"><h3>Meteor shower</h3><p>Weapon drops, upgrade cards between waves, and an ultimate that rains rocks on your enemies.</p></div>
-    <div class="card"><h3>Heat &amp; drift</h3><p>Manage your heat, drift, dive roll, and use the emergency shield at the last moment.</p></div>
-    <div class="card"><h3>Kill streaks</h3><p>A very loud announcer keeps count.</p></div>
-    <div class="card"><h3>PC &amp; Android</h3><p>Keyboard and mouse, gamepad, or touch controls.</p></div>
+<section id="ships">
+  <h2>Four ships</h2>
+  <p class="lead">Each one flies differently and brings its own ability.</p>
+  <div class="grid g4">
+    <div class="tile" style="--c:var(--cyan)"><img src="img/ship-wanderer.jpg" alt="Wanderer ship" loading="lazy"><div class="t"><h3>Wanderer</h3><p>Balanced, holds its own anywhere. <b>Grappling hook</b></p></div></div>
+    <div class="tile" style="--c:var(--cyan)"><img src="img/ship-wasp.jpg" alt="Wasp ship" loading="lazy"><div class="t"><h3>Wasp</h3><p>Fast and agile, but fragile. <b>Redirect</b></p></div></div>
+    <div class="tile" style="--c:var(--cyan)"><img src="img/ship-bastion.jpg" alt="Bastion ship" loading="lazy"><div class="t"><h3>Bastion</h3><p>Slow and heavily armoured. <b>Forward shield</b></p></div></div>
+    <div class="tile" style="--c:var(--cyan)"><img src="img/ship-phantom.jpg" alt="Phantom ship" loading="lazy"><div class="t"><h3>Phantom</h3><p>A light fighter built for ambushes. <b>Cloak</b></p></div></div>
   </div>
 </section>
 
-<section id="modes">
-  <h2>Coming in the full game</h2>
-  <div class="cards">
-    <div class="card soon"><h3>Adventure</h3><p>An 8-station roguelite journey with upgrades along the way.</p></div>
-    <div class="card soon"><h3>Race &amp; Championship</h3><p>Armed races on neon tracks, with upgrades between races.</p></div>
-    <div class="card soon"><h3>Multiplayer</h3><p>Online duel, free-for-all and team deathmatch for 2–4 players, plus 3v3 team battles.</p></div>
+<section id="bosses" style="--c:var(--red)">
+  <h2>Nine bosses</h2>
+  <p class="lead">Every one has its own attacks. Two of them get an arena to themselves.</p>
+  <div class="grid g2 big">
+    <div class="tile" style="--c:var(--red)"><img src="img/boss-devourer.jpg" alt="Stone Devourer" loading="lazy"><div class="t"><h3>Stone Devourer</h3><p>A giant worm that tunnels through an asteroid and strikes from its holes. It gets worse when it is angry.</p></div></div>
+    <div class="tile" style="--c:var(--red)"><img src="img/boss-dreadnought.jpg" alt="Dreadnought" loading="lazy"><div class="t"><h3>Dreadnought</h3><p>The last fleet in one ship. Shoot off its turrets, then survive the main gun.</p></div></div>
+  </div>
+  <div class="grid g3 boss">
+    <div class="tile" style="--c:var(--red)"><img src="img/boss-mothership.jpg" alt="Mothership" loading="lazy"><div class="t"><h3>Mothership</h3><p>Bombing runs, ramming, and a hangar full of trouble.</p></div></div>
+    <div class="tile" style="--c:var(--red)"><img src="img/boss-storm.jpg" alt="Storm Crown" loading="lazy"><div class="t"><h3>Storm Crown</h3><p>Fills the sky with shots and sweeps it with a beam.</p></div></div>
+    <div class="tile" style="--c:var(--red)"><img src="img/boss-forge.jpg" alt="Forge" loading="lazy"><div class="t"><h3>Forge</h3><p>Heat waves and burning embers.</p></div></div>
+    <div class="tile" style="--c:var(--red)"><img src="img/boss-mine.jpg" alt="Mine King" loading="lazy"><div class="t"><h3>Mine King</h3><p>Leaves mines everywhere, then throws a few more.</p></div></div>
+    <div class="tile" style="--c:var(--red)"><img src="img/boss-queen.jpg" alt="Swarm Queen" loading="lazy"><div class="t"><h3>Swarm Queen</h3><p>Stingers, a storm of shots, and her hive.</p></div></div>
+    <div class="tile" style="--c:var(--red)"><img src="img/boss-sentinel.jpg" alt="Sentinel" loading="lazy"><div class="t"><h3>Sentinel</h3><p>Long-range lances from behind a mirror shield.</p></div></div>
+    <div class="tile" style="--c:var(--red)"><img src="img/boss-tugger.jpg" alt="Tugger" loading="lazy"><div class="t"><h3>Tugger</h3><p>Lord of gravity. It pulls you in, then lets go.</p></div></div>
   </div>
 </section>
 
-<section>
-  <h2>Screenshots</h2>
-  <div class="shots">
-    <img src="img/shot5.jpg" alt="Mine King boss" loading="lazy">
-    <img src="img/shot2.jpg" alt="Storm Crown boss" loading="lazy">
-    <img src="img/shot6.jpg" alt="Sentinel boss in deep space" loading="lazy">
-    <img src="img/shot3.jpg" alt="Swarm Queen boss" loading="lazy">
-    <img src="img/shot1.jpg" alt="Mothership boss" loading="lazy">
-    <img src="img/shot4.jpg" alt="Forge boss near a black hole" loading="lazy">
+<section id="modes" style="--c:var(--green)">
+  <h2>Ways to play</h2>
+  <p class="lead">The free demo will have arcade mode. The rest is planned for the full game.</p>
+  <div class="grid g2">
+    <div class="tile" style="--c:var(--mag)"><img src="img/mode-arcade.jpg" alt="Arcade" loading="lazy"><div class="t"><h3>Arcade</h3><p>Wave after wave, upgrades in between, a boss waiting at the end.</p></div></div>
+    <div class="tile" style="--c:var(--green)"><img src="img/mode-race.jpg" alt="Racing" loading="lazy"><div class="t"><h3>Racing</h3><p>Armed races on neon tracks. Drift for a boost, or just shoot the leader.</p></div></div>
+    <div class="tile" style="--c:var(--blue)"><img src="img/mode-multi.jpg" alt="Multiplayer" loading="lazy"><div class="t"><h3>Multiplayer</h3><p>Duel, free-for-all and team deathmatch for 2 to 4 players. In the works.</p></div></div>
+    <div class="tile" style="--c:var(--gold)"><img src="img/mode-meteor.jpg" alt="Adventure" loading="lazy"><div class="t"><h3>Adventure</h3><p>An 8-station roguelite journey with a ship you build along the way.</p></div></div>
   </div>
+</section>
+
+<section style="--c:var(--gold)">
+  <h2 style="margin-bottom:22px">In every fight</h2>
+  <ul class="list">
+    <li><strong>Heat</strong>Firing and boosting heat up your ship. Push too far and you pay for it.</li>
+    <li><strong>Drift and dive roll</strong>Keep your momentum, turn around and shoot backwards while you escape.</li>
+    <li><strong>Upgrades that combine</strong>Pick weapons, parts and modules between waves and build around them.</li>
+    <li><strong>Emergency shield</strong>Pull power from guns and engines at the last moment. It costs you.</li>
+    <li><strong>Announcer</strong>He is very loud and he counts your kills.</li>
+    <li><strong>PC and Android</strong>Keyboard and mouse, gamepad, or touch controls.</li>
+  </ul>
 </section>
 
 <section>
@@ -125,14 +164,14 @@ footer{padding:30px 0 50px;color:var(--dim);font-size:14px;text-align:center}
   <div class="story">
     <p>We are arcade fans. As kids we spent way too many coins, and afternoons, at those loud, flashing machines: one more try, one more wave, one more high score.</p>
     <p>SpaceBattle is our love letter to that feeling. It is still in development, plenty is rough and plenty will change, but we think the direction already shows. We hope you'll enjoy it, and we'd love to hear what you think.</p>
-    <p class="small">☕ Buy us a coffee: <em>link coming soon</em></p>
+    <p class="small">Buy us a coffee: <em>link coming soon</em></p>
   </div>
 </section>
 
 <section id="signup">
   <div class="signup">
-    <h2 style="display:inline-block">Get notified</h2>
-    <p>Leave your e-mail and we'll write when a new version, the Steam page or the full game is out. No spam.</p>
+    <h2>Get notified</h2>
+    <p>Leave your e-mail and we'll write when the demo, a new version or the full game is out. No spam.</p>
     <form id="f">
       <input type="email" id="email" required placeholder="you@example.com" autocomplete="email" aria-label="E-mail">
       <button class="btn main" type="submit">Sign up</button>
@@ -142,11 +181,14 @@ footer{padding:30px 0 50px;color:var(--dim);font-size:14px;text-align:center}
   </div>
 </section>
 
-<section class="hu">
+<section class="hu" lang="hu">
   <h2>Magyarul</h2>
-  <p>A SpaceBattle gyors, felülnézetes árkád űrcsata, hamarosan ingyenes demóval. Még fejlesztés alatt van. Ha szeretnél értesülni az új változatokról, add meg fent az e-mail-címed. Csak a játékkal kapcsolatban írunk.</p>
+  <p>A SpaceBattle gyors, felülnézetes árkád űrcsata négy hajóval, kilenc főellenféllel és fegyveres versennyel; a többjátékos rész is készül. Még fejlesztés alatt van, és lesz belőle ingyenes demó. Ha szeretnél értesülni róla, add meg fent az e-mail-címed. Csak a játékkal kapcsolatban írunk.</p>
 </section>
-<footer>SpaceBattle · made with Godot · © 2026</footer>
+<footer>
+  SpaceBattle · made with Godot · © 2026<br>
+  Trailer music uses drum samples from MuldjordKit by Lars Muldjord / DrumGizmo (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) and CP80 electric piano samples by Greg Sullivan (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>).
+</footer>
 </div>
 
 <script>
